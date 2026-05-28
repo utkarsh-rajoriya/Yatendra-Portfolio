@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Spinning border ring on hero image — kept as CSS since it's a continuous loop */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Animated gradient for hero name text */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Soft glow pulse for profile image */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 25px rgba(139,92,246,0.35), 0 0 50px rgba(139,92,246,0.12); }
+  50%       { box-shadow: 0 0 50px rgba(139,92,246,0.65), 0 0 90px rgba(139,92,246,0.22); }
+}
+
+.animate-spin-slow   { animation: spinSlow 20s linear infinite; }
+.animate-gradient    { background-size: 200% 200%; animation: gradientShift 5s ease infinite; }
+.animate-glow        { animation: pulseGlow 3s ease-in-out infinite; }
