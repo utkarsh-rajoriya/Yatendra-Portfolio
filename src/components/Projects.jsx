@@ -48,19 +48,19 @@ export default function Projects() {
       /* Header */
       gsap.from(['.pj-label', '.pj-title', '.pj-desc'], {
         y: 35, opacity: 0, duration: 0.75, stagger: 0.14, ease: 'power3.out',
-        scrollTrigger: { trigger: secRef.current, start: 'top 72%' },
+        immediateRender: false, scrollTrigger: { trigger: secRef.current, start: 'top 72%' },
       });
 
       /* Card 1 — slide from left */
       gsap.from('.pj-card-0', {
         x: -90, opacity: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: '.pj-grid', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.pj-grid', start: 'top 75%' },
       });
 
       /* Card 2 — slide from right */
       gsap.from('.pj-card-1', {
         x: 90, opacity: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: '.pj-grid', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.pj-grid', start: 'top 75%' },
         delay: 0.1,
       });
 
@@ -68,12 +68,12 @@ export default function Projects() {
       gsap.utils.toArray('.pj-card').forEach((card) => {
         gsap.from(card.querySelectorAll('.pj-hi'), {
           x: 18, opacity: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out',
-          scrollTrigger: { trigger: card, start: 'top 72%' },
+          immediateRender: false, scrollTrigger: { trigger: card, start: 'top 72%' },
         });
         /* Tags scale in */
         gsap.from(card.querySelectorAll('.pj-tag'), {
           scale: 0, opacity: 0, duration: 0.3, stagger: 0.04, ease: 'back.out(2)',
-          scrollTrigger: { trigger: card, start: 'top 68%' },
+          immediateRender: false, scrollTrigger: { trigger: card, start: 'top 68%' },
         });
       });
 
@@ -81,7 +81,7 @@ export default function Projects() {
       gsap.utils.toArray('.pj-img').forEach((img) => {
         gsap.from(img, {
           scale: 1.15, duration: 1.1, ease: 'power2.out',
-          scrollTrigger: { trigger: img, start: 'top 80%' },
+          immediateRender: false, scrollTrigger: { trigger: img, start: 'top 80%' },
         });
       });
     }, secRef);

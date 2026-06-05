@@ -71,20 +71,20 @@ export default function Skills() {
       /* Header words */
       gsap.from(['.sk-label', '.sk-title', '.sk-desc'], {
         y: 35, opacity: 0, duration: 0.75, stagger: 0.14, ease: 'power3.out',
-        scrollTrigger: { trigger: secRef.current, start: 'top 72%' },
+        immediateRender: false, scrollTrigger: { trigger: secRef.current, start: 'top 72%' },
       });
 
       /* Cards stagger in */
       gsap.from('.sk-card', {
         y: 60, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: '.sk-grid', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.sk-grid', start: 'top 75%' },
       });
 
       /* Pills per card stagger — each card has its own trigger */
       gsap.utils.toArray('.sk-card').forEach((card) => {
         gsap.from(card.querySelectorAll('.sk-pill'), {
           scale: 0, opacity: 0, duration: 0.32, stagger: 0.05, ease: 'back.out(2.2)',
-          scrollTrigger: { trigger: card, start: 'top 80%' },
+          immediateRender: false, scrollTrigger: { trigger: card, start: 'top 80%' },
         });
       });
 
@@ -92,7 +92,7 @@ export default function Skills() {
       gsap.utils.toArray('.sk-icon').forEach((icon, i) => {
         gsap.from(icon, {
           scale: 0, rotation: -30, opacity: 0, duration: 0.5, ease: 'back.out(2)',
-          scrollTrigger: { trigger: icon.closest('.sk-card'), start: 'top 80%' },
+          immediateRender: false, scrollTrigger: { trigger: icon.closest('.sk-card'), start: 'top 80%' },
           delay: i * 0.05,
         });
       });

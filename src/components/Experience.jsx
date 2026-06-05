@@ -39,7 +39,7 @@ export default function Experience() {
       /* Header */
       gsap.from(['.ex-label', '.ex-title'], {
         y: 35, opacity: 0, duration: 0.75, stagger: 0.15, ease: 'power3.out',
-        scrollTrigger: trig,
+        immediateRender: false, scrollTrigger: trig,
       });
 
       /* Timeline line — scaleY draw */
@@ -48,7 +48,7 @@ export default function Experience() {
         transformOrigin: 'top center',
         duration: 1.6,
         ease: 'power2.inOut',
-        scrollTrigger: trig,
+        immediateRender: false, scrollTrigger: trig,
       });
 
       /* Timeline dots bounce in */
@@ -57,7 +57,7 @@ export default function Experience() {
         duration: 0.5,
         stagger: 0.3,
         ease: 'back.out(2.5)',
-        scrollTrigger: trig,
+        immediateRender: false, scrollTrigger: trig,
         delay: 0.3,
       });
 
@@ -68,7 +68,7 @@ export default function Experience() {
         duration: 0.75,
         stagger: 0.22,
         ease: 'power3.out',
-        scrollTrigger: trig,
+        immediateRender: false, scrollTrigger: trig,
         delay: 0.2,
       });
 
@@ -76,7 +76,7 @@ export default function Experience() {
       gsap.utils.toArray('.ex-card').forEach((card) => {
         gsap.from(card.querySelectorAll('.ex-bullet'), {
           x: 20, opacity: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out',
-          scrollTrigger: { trigger: card, start: 'top 78%' },
+          immediateRender: false, scrollTrigger: { trigger: card, start: 'top 78%' },
         });
       });
     }, secRef);

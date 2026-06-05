@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto; /* GSAP ScrollToPlugin handles smooth scrolling */
 }
+
+/* Hide scrollbar — Chrome/Safari/Edge */
+::-webkit-scrollbar { display: none; }
+/* Hide scrollbar — Firefox */
+* { scrollbar-width: none; }
+/* Hide scrollbar — IE/Edge legacy */
+* { -ms-overflow-style: none; }
 
 /* Spinning border ring on hero image — kept as CSS since it's a continuous loop */
 @keyframes spinSlow {

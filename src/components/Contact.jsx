@@ -45,20 +45,20 @@ export default function Contact() {
       /* Header */
       gsap.from(['.ct-label', '.ct-title', '.ct-desc'], {
         y: 35, opacity: 0, duration: 0.75, stagger: 0.14, ease: 'power3.out',
-        scrollTrigger: trig,
+        immediateRender: false, scrollTrigger: trig,
       });
 
       /* Contact cards — fan up with stagger */
       gsap.from('.ct-card', {
         y: 50, opacity: 0, scale: 0.92, duration: 0.65, stagger: 0.12, ease: 'back.out(1.6)',
-        scrollTrigger: { trigger: '.ct-cards', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ct-cards', start: 'top 75%' },
       });
 
       /* Icon bounce per card */
       gsap.utils.toArray('.ct-icon').forEach((icon, i) => {
         gsap.from(icon, {
           scale: 0, rotation: 15, duration: 0.5, ease: 'back.out(2.5)',
-          scrollTrigger: { trigger: icon.closest('.ct-card'), start: 'top 80%' },
+          immediateRender: false, scrollTrigger: { trigger: icon.closest('.ct-card'), start: 'top 80%' },
           delay: i * 0.1 + 0.2,
         });
       });
@@ -66,13 +66,13 @@ export default function Contact() {
       /* CTA buttons */
       gsap.from('.ct-btn', {
         y: 30, opacity: 0, scale: 0.88, duration: 0.6, stagger: 0.12, ease: 'back.out(1.8)',
-        scrollTrigger: { trigger: '.ct-ctas', start: 'top 80%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ct-ctas', start: 'top 80%' },
       });
 
       /* Footer fade */
       gsap.from('.ct-footer', {
         opacity: 0, y: 15, duration: 0.6, ease: 'power2.out',
-        scrollTrigger: { trigger: '.ct-footer', start: 'top 92%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ct-footer', start: 'top 92%' },
       });
     }, secRef);
 
@@ -136,7 +136,7 @@ export default function Contact() {
             Send an Email
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/yatendra-sharma-322b60338/"
             target="_blank"
             rel="noopener noreferrer"
             className="ct-btn inline-flex items-center justify-center gap-2.5 px-8 py-4 border border-purple-500/25 hover:border-purple-400/60 text-gray-300 hover:text-white font-semibold rounded-xl transition-all duration-200 hover:-translate-y-0.5 text-sm"

@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { gsap, ScrollTrigger } from '../utils/gsap';
+import { gsap } from '../utils/gsap';
 
 const stats = [
   { num: 1,  suffix: '+', label: 'Years Experience', icon: '⚡' },
@@ -20,7 +20,7 @@ export default function About() {
       /* Section header */
       gsap.from(['.ab-label', '.ab-title'], {
         y: 35, opacity: 0, duration: 0.75, stagger: 0.15, ease: 'power3.out',
-        scrollTrigger: st,
+        immediateRender: false, scrollTrigger: st,
       });
 
       /* Image reveal — clip-path wipe from left */
@@ -28,29 +28,29 @@ export default function About() {
         clipPath: 'inset(0 100% 0 0)',
         duration: 1.3,
         ease: 'power3.inOut',
-        scrollTrigger: { trigger: '.ab-img', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ab-img', start: 'top 75%' },
       });
       gsap.from('.ab-img-tag', {
         y: 25, opacity: 0, scale: 0.85, duration: 0.6, ease: 'back.out(1.8)',
-        scrollTrigger: { trigger: '.ab-img', start: 'top 65%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ab-img', start: 'top 65%' },
       });
 
       /* Text paragraphs */
       gsap.from('.ab-p', {
         y: 30, opacity: 0, duration: 0.65, stagger: 0.18, ease: 'power2.out',
-        scrollTrigger: { trigger: '.ab-text', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ab-text', start: 'top 75%' },
       });
 
       /* Skill tags */
       gsap.from('.ab-tag', {
         scale: 0, opacity: 0, duration: 0.35, stagger: 0.045, ease: 'back.out(2)',
-        scrollTrigger: { trigger: '.ab-tags', start: 'top 80%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ab-tags', start: 'top 80%' },
       });
 
       /* Stat cards */
       gsap.from('.ab-stat', {
         y: 45, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(1.6)',
-        scrollTrigger: { trigger: '.ab-stats', start: 'top 82%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ab-stats', start: 'top 82%' },
       });
 
       /* Number counter — runs when each card enters view */
@@ -62,7 +62,7 @@ export default function About() {
           duration: 2.2,
           ease: 'power2.out',
           onUpdate() { el.textContent = Math.round(obj.val); },
-          scrollTrigger: { trigger: el, start: 'top 88%' },
+          immediateRender: false, scrollTrigger: { trigger: el, start: 'top 88%' },
         });
       });
     }, secRef);

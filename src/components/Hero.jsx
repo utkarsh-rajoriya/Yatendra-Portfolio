@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { gsap, ScrollTrigger } from '../utils/gsap';
+import { gsap } from '../utils/gsap';
 
 const NAME = 'Yatendra Sharma';
 
@@ -16,12 +16,12 @@ export default function Hero() {
         .from('.h-badge', { y: -30, opacity: 0, scale: 0.75, duration: 0.7 }, 0.25)
         /* "Hi, I'm" reveal from behind clip */
         .from('.h-hi', { y: 70, opacity: 0, duration: 0.75 }, 0.5)
-        /* per-character reveal */
+        /* per-word reveal */
         .from('.h-char', {
           y: 90,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.032,
+          duration: 0.75,
+          stagger: 0.18,
           ease: 'back.out(1.6)',
         }, 0.65)
         /* subtitle */
@@ -53,6 +53,7 @@ export default function Hero() {
 
       /* ─── Continuous badge float (starts after entrance) ─── */
       tl.call(() => {
+        gsap.set('.h-char', { clearProps: 'transform,willChange' });
         gsap.to('.fb-1', { y: -14, duration: 2.3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
         gsap.to('.fb-2', { y: -11, duration: 2.9, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.55 });
         gsap.to('.fb-3', { y: -17, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.28 });
@@ -99,12 +100,16 @@ export default function Hero() {
       });
 
       /* ─── Mouse parallax ─── */
+      const imgColX = gsap.quickTo('.h-img-col', 'x', { duration: 1.6, ease: 'power2.out' });
+      const blob1X  = gsap.quickTo('.h-blob-1',  'x', { duration: 2.2, ease: 'power2.out' });
+      const blob1Y  = gsap.quickTo('.h-blob-1',  'y', { duration: 2.2, ease: 'power2.out' });
+
       const onMouseMove = (e) => {
         const dx = (e.clientX - window.innerWidth  / 2) / (window.innerWidth  / 2);
         const dy = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
-
-        gsap.to('.h-img-col', { x: dx * 18, duration: 1.6, ease: 'power2.out' });
-        gsap.to('.h-blob-1',  { x: dx * -35, y: dy * -25, duration: 2.2, ease: 'power2.out' });
+        imgColX(dx * 18);
+        blob1X(dx * -35);
+        blob1Y(dy * -25);
       };
       heroRef.current.addEventListener('mousemove', onMouseMove);
 
@@ -130,8 +135,8 @@ export default function Hero() {
       />
 
       {/* Blobs */}
-      <div className="h-blob-1 absolute top-16 -left-20 w-[550px] h-[550px] bg-purple-700/14 rounded-full blur-3xl pointer-events-none" />
-      <div className="h-blob-2 absolute bottom-0 right-0 w-[420px] h-[420px] bg-cyan-600/9 rounded-full blur-3xl pointer-events-none" />
+      <div className="h-blob-1 absolute top-16 -left-20 w-137.5 h-137.5 bg-purple-700/14 rounded-full blur-3xl pointer-events-none" />
+      <div className="h-blob-2 absolute bottom-0 right-0 w-105 h-105 bg-cyan-600/9 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -151,15 +156,11 @@ export default function Hero() {
             </div>
 
             {/* Name — per-character animation with gradient */}
-            <div className="overflow-hidden py-1">
+            <div className="py-1">
               <span className="animate-gradient bg-linear-to-r from-purple-400 via-violet-300 to-cyan-400 bg-clip-text text-transparent">
-                {NAME.split('').map((ch, i) => (
-                  <span
-                    key={i}
-                    className="h-char inline-block"
-                    style={{ whiteSpace: ch === ' ' ? 'pre' : undefined }}
-                  >
-                    {ch === ' ' ? ' ' : ch}
+                {NAME.split(' ').map((word, i, arr) => (
+                  <span key={i} className="h-char inline-block">
+                    {word}{i < arr.length - 1 ? ' ' : ''}
                   </span>
                 ))}
               </span>
@@ -205,12 +206,12 @@ export default function Hero() {
             <span className="text-gray-600 text-xs">Find me on</span>
             {[
               {
-                label: 'LinkedIn', href: 'https://linkedin.com',
+                label: 'LinkedIn', href: 'https://www.linkedin.com/in/yatendra-sharma-322b60338/',
                 color: 'hover:text-[#0A66C2] hover:border-[#0A66C2]/40',
                 d: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
               },
               {
-                label: 'GitHub', href: 'https://github.com',
+                label: 'GitHub', href: 'https://github.com/yatendrasharma7505',
                 color: 'hover:text-white hover:border-white/30',
                 d: 'M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z',
               },

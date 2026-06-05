@@ -32,17 +32,17 @@ export default function Education() {
       /* Header */
       gsap.from(['.ed-label', '.ed-title'], {
         y: 35, opacity: 0, duration: 0.75, stagger: 0.15, ease: 'power3.out',
-        scrollTrigger: { trigger: secRef.current, start: 'top 72%' },
+        immediateRender: false, scrollTrigger: { trigger: secRef.current, start: 'top 72%' },
       });
 
       /* Cards — alternating slide directions */
       gsap.from('.ed-card-0', {
         x: -70, opacity: 0, duration: 0.8, ease: 'power3.out',
-        scrollTrigger: { trigger: '.ed-list', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ed-list', start: 'top 75%' },
       });
       gsap.from('.ed-card-1', {
         x: 70, opacity: 0, duration: 0.8, ease: 'power3.out',
-        scrollTrigger: { trigger: '.ed-list', start: 'top 75%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ed-list', start: 'top 75%' },
         delay: 0.15,
       });
 
@@ -50,7 +50,7 @@ export default function Education() {
       gsap.utils.toArray('.ed-icon').forEach((icon, i) => {
         gsap.from(icon, {
           scale: 0, rotation: -20, duration: 0.6, ease: 'back.out(2.5)',
-          scrollTrigger: { trigger: icon.closest('.ed-card'), start: 'top 80%' },
+          immediateRender: false, scrollTrigger: { trigger: icon.closest('.ed-card'), start: 'top 80%' },
           delay: i * 0.1 + 0.2,
         });
       });
@@ -58,7 +58,7 @@ export default function Education() {
       /* Duration badge pop */
       gsap.from('.ed-badge', {
         scale: 0.5, opacity: 0, duration: 0.5, stagger: 0.15, ease: 'back.out(2)',
-        scrollTrigger: { trigger: '.ed-list', start: 'top 72%' },
+        immediateRender: false, scrollTrigger: { trigger: '.ed-list', start: 'top 72%' },
         delay: 0.35,
       });
     }, secRef);
