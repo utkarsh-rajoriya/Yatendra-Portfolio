@@ -7,7 +7,7 @@ const projects = [
     subtitle: 'Ride-Booking Android App',
     description:
       'A production Android application that lets users find nearby rides in real-time using Google Maps. Features AdMob monetization, CI/CD automated deployment, and BLoC-driven architecture.',
-    image: 'https://picsum.photos/seed/findride-app/800/500',
+    image: '/assets/FindRide.png',
     tags: ['Flutter', 'BLoC', 'MVC', 'Google Maps API', 'Firebase', 'AdMob', 'GitHub Actions'],
     highlights: [
       'Real-time ride discovery within custom radius via Firestore snapshot listeners',
@@ -21,21 +21,21 @@ const projects = [
     color: 'purple',
   },
   {
-    title: 'EpaniPuri',
-    subtitle: 'Panipuri Machine Booking Web App',
+    title: 'Thanks Mam',
+    subtitle: 'Beauty & Wellness Service Platform · Google Play',
     description:
-      'A Flutter web application for booking Panipuri machines with multi-channel OTP authentication, real-time availability tracking, and a fully responsive UI for mobile, tablet, and web.',
-    image: 'https://picsum.photos/seed/epanipuri-web/800/500',
-    tags: ['Flutter Web', 'MVC', 'state_extended', 'Firebase', 'MongoDB', 'REST APIs', 'OTP Auth'],
+      'Developed and deployed two Flutter apps (Customer & Provider) on Google Play. A full-service booking platform covering Nail Art, Tattoo, Skincare, Haircare, and Salon Services — with real-time notifications, location-based discovery, and secure OTP auth via Firebase.',
+    image: '/assets/ThanksMam.png',
+    tags: ['Flutter', 'Dart', 'Firebase FCM', 'Firebase Auth', 'Google Maps', 'Dio', 'BLoC', 'Cubit', 'MVC', 'GitHub Actions', 'REST APIs'],
     highlights: [
-      'OTP verification via Email, WhatsApp, and Phone for secure auth',
-      'Firebase login + MongoDB registration through custom REST APIs',
-      'HTML local storage for faster loads and limited offline access',
-      'Fully responsive — mobile, tablet, and desktop browsers',
+      'Customer App & Provider App both published on Google Play Store',
+      'Firebase Auth OTP + FCM push notifications for real-time customer-provider communication',
+      'Google Maps integration for service discovery and provider navigation',
+      'BLoC/Cubit state management with MVC architecture and Dio REST API integration',
     ],
-    liveLink: 'https://app.epanipuricart.com/',
-    liveLabel: 'Live Website',
-    platform: 'Web',
+    liveLink: 'https://play.google.com/store/apps/details?id=com.userapp.thanksmam',
+    liveLabel: 'Play Store',
+    platform: 'Android',
     color: 'cyan',
   },
 ];
@@ -90,7 +90,7 @@ export default function Projects() {
   }, []);
 
   return (
-    <section id="projects" ref={secRef} className="py-28 bg-[#0d0d18] relative overflow-hidden">
+    <section id="projects" ref={secRef} className="py-20 bg-[#0d0d18] relative overflow-hidden">
       <div className="absolute left-1/2 top-0 -translate-x-1/2 w-96 h-96 bg-violet-700/4 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

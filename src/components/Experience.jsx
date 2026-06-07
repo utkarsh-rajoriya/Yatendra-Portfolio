@@ -85,7 +85,7 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience" ref={secRef} className="py-28 bg-[#0a0a0f] relative overflow-hidden">
+    <section id="experience" ref={secRef} className="py-10 bg-[#0a0a0f] relative overflow-hidden">
       <div className="absolute right-0 top-1/2 w-72 h-72 bg-purple-700/4 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

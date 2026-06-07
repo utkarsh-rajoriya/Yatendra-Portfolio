@@ -71,7 +71,7 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" ref={secRef} className="py-28 bg-[#0a0a0f] relative overflow-hidden">
+    <section id="about" ref={secRef} className="py-20 bg-[#0a0a0f] relative overflow-hidden">
       <div className="absolute right-0 top-0 w-80 h-80 bg-purple-600/4 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -92,7 +92,7 @@ export default function About() {
             <div className="relative w-72 h-80 sm:w-80 sm:h-96">
               <div className="absolute inset-0 bg-linear-to-br from-purple-600/25 to-cyan-500/15 rounded-3xl rotate-3 scale-105" />
               <img
-                src="https://picsum.photos/seed/yatendra-about/500/600"
+                src="/assets/Yatendra_futuredesk.png"
                 alt="Yatendra at work"
                 className="ab-img relative w-full h-full object-cover rounded-3xl border border-purple-500/20"
                 style={{ clipPath: 'inset(0 0% 0 0)' }}

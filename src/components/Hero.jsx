@@ -16,13 +16,12 @@ export default function Hero() {
         .from('.h-badge', { y: -30, opacity: 0, scale: 0.75, duration: 0.7 }, 0.25)
         /* "Hi, I'm" reveal from behind clip */
         .from('.h-hi', { y: 70, opacity: 0, duration: 0.75 }, 0.5)
-        /* per-word reveal */
-        .from('.h-char', {
-          y: 90,
-          opacity: 0,
-          duration: 0.75,
+        /* word mask reveal — slides up from behind overflow-hidden */
+        .from(['.h-word-1', '.h-word-2'], {
+          y: '115%',
+          duration: 0.9,
           stagger: 0.18,
-          ease: 'back.out(1.6)',
+          ease: 'power4.out',
         }, 0.65)
         /* subtitle */
         .from('.h-sub', { y: 28, opacity: 0, duration: 0.6 }, 1.25)
@@ -53,7 +52,6 @@ export default function Hero() {
 
       /* ─── Continuous badge float (starts after entrance) ─── */
       tl.call(() => {
-        gsap.set('.h-char', { clearProps: 'transform,willChange' });
         gsap.to('.fb-1', { y: -14, duration: 2.3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
         gsap.to('.fb-2', { y: -11, duration: 2.9, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.55 });
         gsap.to('.fb-3', { y: -17, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.28 });
@@ -138,31 +136,32 @@ export default function Hero() {
       <div className="h-blob-1 absolute top-16 -left-20 w-137.5 h-137.5 bg-purple-700/14 rounded-full blur-3xl pointer-events-none" />
       <div className="h-blob-2 absolute bottom-0 right-0 w-105 h-105 bg-cyan-600/9 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
         {/* ── Text column ── */}
         <div className="h-text-col order-2 lg:order-1">
           {/* Available badge */}
-          <div className="h-badge inline-flex items-center gap-2 px-3.5 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full text-green-400 text-xs font-semibold mb-7">
+          <div className="h-badge inline-flex items-center gap-2 px-3.5 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full text-green-400 text-xs font-semibold mb-4 lg:mb-7">
             <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
             Available for new opportunities
           </div>
 
           {/* Heading */}
-          <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold text-white mb-5 leading-[1.06] tracking-tight">
+          <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold text-white mb-3 lg:mb-5 leading-[1.06] tracking-tight">
             {/* "Hi, I'm" — overflow-hidden clips the slide-up */}
             <div className="overflow-hidden">
               <span className="h-hi inline-block">Hi, I'm</span>
             </div>
 
-            {/* Name — per-character animation with gradient */}
-            <div className="py-1">
-              <span className="animate-gradient bg-linear-to-r from-purple-400 via-violet-300 to-cyan-400 bg-clip-text text-transparent">
-                {NAME.split(' ').map((word, i, arr) => (
-                  <span key={i} className="h-char inline-block">
-                    {word}{i < arr.length - 1 ? ' ' : ''}
-                  </span>
-                ))}
+            {/* Name — mask reveal, one word per line */}
+            <div className="overflow-hidden leading-none pt-1 pb-0.5">
+              <span className="h-word-1 animate-gradient bg-linear-to-r from-purple-400 via-violet-300 to-cyan-400 bg-clip-text text-transparent inline-block">
+                Yatendra
+              </span>
+            </div>
+            <div className="overflow-hidden leading-none pb-1">
+              <span className="h-word-2 animate-gradient bg-linear-to-r from-violet-300 via-cyan-300 to-cyan-400 bg-clip-text text-transparent inline-block">
+                Sharma
               </span>
             </div>
           </h1>
@@ -170,13 +169,13 @@ export default function Hero() {
           <p className="h-sub text-lg sm:text-xl text-gray-300 font-semibold mb-3">
             Flutter Developer &amp; Mobile App Engineer
           </p>
-          <p className="h-desc text-gray-500 mb-8 max-w-lg leading-relaxed text-[15px]">
+          <p className="h-desc text-gray-500 mb-5 lg:mb-8 max-w-lg leading-relaxed text-[15px]">
             Crafting high-performance Android &amp; iOS apps with Flutter, Firebase, and clean
             architecture. Turning ideas into scalable, production-ready apps.
           </p>
 
           {/* Contact chips */}
-          <div className="flex flex-wrap gap-3 mb-9 text-xs text-gray-400">
+          <div className="flex flex-wrap gap-3 mb-5 lg:mb-9 text-xs text-gray-400">
             {[
               { icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z', text: 'Agra, UP' },
               { icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z', text: 'yatendrasharma7505@gmail.com' },
@@ -192,7 +191,7 @@ export default function Hero() {
           </div>
 
           {/* CTA */}
-          <div className="flex flex-wrap gap-4 mb-10">
+          <div className="flex flex-wrap gap-4 mb-6 lg:mb-10">
             <a href="#projects" className="h-cta px-7 py-3.5 bg-linear-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white font-semibold rounded-xl transition-all duration-200 hover:shadow-xl hover:shadow-purple-500/30 hover:-translate-y-0.5 text-sm">
               View Projects
             </a>
@@ -254,7 +253,7 @@ export default function Hero() {
             {/* Profile image */}
             <div className="h-img-wrap relative w-72 h-72 sm:w-80 sm:h-80 rounded-full overflow-hidden border-2 border-purple-500/30 m-4">
               <img
-                src="https://picsum.photos/seed/yatendra-hero/500/500"
+                src="/assets/yatendra.png"
                 alt="Yatendra Sharma"
                 className="w-full h-full object-cover"
               />
